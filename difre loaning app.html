@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Difre Loaning — Instant Loans, Anytime, Anywhere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --royal: #0a1628;
+  --navy: #0d1f3c;
+  --mid: #1a3560;
+  --blue: #1e4fa3;
+  --sky: #2d72d2;
+  --emerald: #0b7a4f;
+  --jade: #10a86c;
+  --mint: #1fd98a;
+  --glow: #00ffaa;
+  --neon-b: #4db8ff;
+  --white: #f0f4ff;
+  --soft: #c8d6f5;
+  --muted: #7a9ac9;
+  --glass: rgba(255,255,255,0.06);
+  --glass2: rgba(255,255,255,0.10);
+  --border: rgba(255,255,255,0.10);
+  --border2: rgba(77,184,255,0.25);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--royal);
+  color: var(--white);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ─── NAV ─────────────────────────────── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5vw;
+  display: flex; align-items:center; justify-content:space-between;
+  height: 68px;
+  transition: all .3s;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.4rem;
+  background: linear-gradient(135deg, var(--mint), var(--neon-b));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  color: var(--soft); font-size:.9rem; font-weight:500;
+  text-decoration:none; transition:.2s; letter-spacing:.3px;
+}
+.nav-links a:hover { color:var(--mint); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--jade), var(--sky));
+  color:#fff; border:none; border-radius:50px; padding:.55rem 1.4rem;
+  font-family:'DM Sans',sans-serif; font-weight:500; font-size:.9rem;
+  cursor:pointer; transition:.2s; white-space:nowrap;
+}
+.nav-cta:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(29,152,96,.4); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { width:22px; height:2px; background:var(--soft); border-radius:2px; transition:.3s; }
+
+/* ─── HERO ─────────────────────────────── */
+#hero {
+  min-height: 100vh; position:relative; overflow:hidden;
+  display:flex; align-items:center;
+  padding: 120px 5vw 80px;
+}
+
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background: radial-gradient(ellipse 80% 70% at 60% 40%, rgba(29,77,163,0.22) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(11,122,79,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 80% 10%, rgba(0,255,170,0.08) 0%, transparent 60%),
+              var(--royal);
+}
+
+.grid-bg {
+  position:absolute; inset:0; z-index:0; opacity:.18;
+  background-image:
+    linear-gradient(rgba(77,184,255,.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77,184,255,.4) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 80%);
+}
+
+.hero-content { position:relative; z-index:2; max-width:580px; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background: rgba(31,217,138,0.12); border:1px solid rgba(31,217,138,0.3);
+  border-radius:50px; padding:.4rem 1rem; font-size:.8rem;
+  color:var(--mint); font-weight:500; margin-bottom:1.5rem;
+  animation: fadeSlideUp .7s ease both;
+}
+.hero-badge .dot { width:6px;height:6px; background:var(--mint); border-radius:50%; animation:pulse 2s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.5)} }
+@keyframes fadeSlideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeSlideLeft { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+@keyframes float { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-16px) rotate(2deg)} }
+@keyframes floatR { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-12px) rotate(-3deg)} }
+@keyframes shimmer { 0%{left:-100%} 100%{left:200%} }
+@keyframes glowPulse { 0%,100%{box-shadow:0 0 20px rgba(0,255,170,0.2)} 50%{box-shadow:0 0 40px rgba(0,255,170,0.5)} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes countUp { from{opacity:0} to{opacity:1} }
+@keyframes slideIn { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
+@keyframes checkBounce { 0%{transform:scale(0) rotate(-10deg)} 60%{transform:scale(1.2) rotate(5deg)} 100%{transform:scale(1) rotate(0)} }
+@keyframes particleDrift {
+  0%{opacity:0;transform:translate(0,0) scale(0)}
+  20%{opacity:1;transform:translate(var(--dx1),var(--dy1)) scale(1)}
+  80%{opacity:.7;transform:translate(var(--dx2),var(--dy2)) scale(.8)}
+  100%{opacity:0;transform:translate(var(--dx3),var(--dy3)) scale(0)}
+}
+@keyframes gradientShift {
+  0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+}
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+.hero-h1 {
+  font-family:'Syne',sans-serif; font-weight:800;
+  font-size:clamp(2.6rem,6vw,4.2rem); line-height:1.08;
+  letter-spacing:-1.5px; margin-bottom:1.2rem;
+  animation: fadeSlideUp .7s .1s ease both;
+}
+.hero-h1 .grad {
+  background: linear-gradient(135deg, var(--mint) 0%, var(--neon-b) 50%, #a78bfa 100%);
+  background-size:200% 200%; animation: gradientShift 4s ease infinite;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.hero-sub {
+  font-size:1.1rem; color:var(--soft); line-height:1.6; margin-bottom:2rem;
+  animation: fadeSlideUp .7s .2s ease both; max-width:440px;
+}
+
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation: fadeSlideUp .7s .3s ease both; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--jade), var(--sky));
+  background-size:200% 200%;
+  color:#fff; border:none; border-radius:50px; padding:.85rem 2rem;
+  font-family:'DM Sans',sans-serif; font-weight:600; font-size:1rem;
+  cursor:pointer; transition:.3s; position:relative; overflow:hidden;
+  animation: glowPulse 3s infinite;
+}
+.btn-primary::after {
+  content:''; position:absolute; top:0; left:-100%;
+  width:60%; height:100%; background:rgba(255,255,255,0.2);
+  transform:skewX(-20deg); animation:shimmer 3s 1s infinite;
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(16,168,108,.4); animation:gradientShift 2s infinite; background-position:right center; }
+
+.btn-outline {
+  background:transparent; color:var(--white);
+  border:1px solid var(--border2); border-radius:50px; padding:.85rem 2rem;
+  font-family:'DM Sans',sans-serif; font-weight:500; font-size:1rem;
+  cursor:pointer; transition:.3s; backdrop-filter:blur(10px);
+}
+.btn-outline:hover { background:var(--glass2); border-color:var(--neon-b); color:var(--neon-b); transform:translateY(-3px); }
+
+.hero-stats {
+  display:flex; gap:2.5rem; margin-top:2.5rem;
+  animation: fadeSlideUp .7s .4s ease both;
+}
+.hero-stat-val { font-family:'Syne',sans-serif; font-weight:700; font-size:1.5rem; color:var(--mint); }
+.hero-stat-lbl { font-size:.78rem; color:var(--muted); margin-top:.15rem; }
+
+/* ─── FLOATING CARDS ─────────────────────── */
+.hero-visuals {
+  position:absolute; right:5vw; top:50%; transform:translateY(-50%);
+  z-index:2; width:min(420px,45vw);
+}
+
+.float-card {
+  background: rgba(13,31,60,0.7);
+  border:1px solid var(--border); border-radius:20px;
+  padding:1.2rem 1.5rem; backdrop-filter:blur(20px);
+  position:absolute;
+}
+
+.card-phone {
+  width:260px; top:0; left:50%; transform:translateX(-50%);
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 40px rgba(77,184,255,.1);
+  border:1px solid rgba(77,184,255,.2);
+}
+.phone-bar { display:flex; align-items:center; gap:.5rem; margin-bottom:1rem; }
+.phone-avatar { width:32px;height:32px; background:linear-gradient(135deg,var(--jade),var(--sky)); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:.7rem; font-weight:700; }
+.phone-name { font-size:.85rem; font-weight:600; }
+.phone-sub { font-size:.72rem; color:var(--muted); }
+.phone-amount { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; margin:.5rem 0 .3rem; }
+.phone-tag { display:inline-block; background:rgba(31,217,138,.15); color:var(--mint); font-size:.7rem; padding:.25rem .7rem; border-radius:20px; }
+.phone-bar2 { display:flex; justify-content:space-between; margin-top:1rem; }
+.phone-btn { background:linear-gradient(135deg,var(--jade),var(--sky)); border:none; color:#fff; border-radius:10px; padding:.4rem .9rem; font-size:.75rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
+
+.card-score {
+  width:160px; bottom:-80px; right:0;
+  animation: floatR 5s ease-in-out infinite;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  text-align:center; padding:1rem;
+}
+.score-ring {
+  width:70px;height:70px; margin:0 auto .6rem;
+  position:relative; display:flex; align-items:center; justify-content:center;
+}
+.score-ring svg { position:absolute; top:0;left:0; transform:rotate(-90deg); }
+.score-val { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800; position:relative; z-index:1; }
+.score-lbl { font-size:.7rem; color:var(--muted); }
+.score-grade { font-size:.75rem; color:var(--mint); font-weight:600; margin-top:.3rem; }
+
+.card-tx {
+  width:200px; top:60px; left:-30px;
+  animation: float 3.5s 1s ease-in-out infinite;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.tx-row { display:flex; align-items:center; gap:.6rem; margin-bottom:.5rem; }
+.tx-icon { width:28px;height:28px; border-radius:8px; display:flex;align-items:center;justify-content:center; font-size:.8rem; font-weight:700; }
+.tx-icon.mpesa { background:rgba(31,217,138,.2); color:var(--mint); font-size:.6rem; font-weight:800; }
+.tx-icon.bank { background:rgba(77,184,255,.2); color:var(--neon-b); font-size:.6rem; font-weight:800; }
+.tx-name { font-size:.75rem; font-weight:500; }
+.tx-date { font-size:.65rem; color:var(--muted); }
+.tx-amt { font-size:.8rem; font-weight:700; margin-left:auto; }
+.tx-amt.credit { color:var(--mint); }
+.tx-amt.debit { color:#ff7b7b; }
+
+/* ─── PARTICLES ─────────────────────────── */
+.particle { position:absolute; border-radius:50%; pointer-events:none; }
+
+/* ─── LIVE TICKER ─────────────────────────── */
+.ticker-wrap {
+  background:rgba(255,255,255,.04); border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border); overflow:hidden; padding:.5rem 0;
+}
+.ticker-inner {
+  display:flex; gap:3rem; white-space:nowrap;
+  animation:ticker 30s linear infinite;
+}
+.ticker-item {
+  display:flex; align-items:center; gap:.5rem;
+  font-size:.8rem; color:var(--muted);
+}
+.ticker-item .t-val { color:var(--mint); font-weight:600; }
+.ticker-dot { width:4px;height:4px; background:var(--border); border-radius:50%; }
+
+/* ─── SECTION COMMONS ─────────────────────── */
+section { padding:100px 5vw; position:relative; }
+.section-label {
+  display:inline-flex; align-items:center; gap:.4rem;
+  background:rgba(77,184,255,.1); border:1px solid rgba(77,184,255,.2);
+  border-radius:50px; padding:.35rem .9rem; font-size:.75rem;
+  color:var(--neon-b); font-weight:600; letter-spacing:.5px; text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.section-title {
+  font-family:'Syne',sans-serif; font-weight:700;
+  font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.15; letter-spacing:-.5px;
+}
+.section-title .accent { color:var(--mint); }
+.section-sub { color:var(--muted); font-size:1rem; line-height:1.6; max-width:520px; margin-top:.75rem; }
+
+/* ─── FEATURES ─────────────────────────── */
+#features { background: linear-gradient(180deg, var(--royal) 0%, rgba(13,31,60,.8) 100%); }
+.features-header { text-align:center; margin-bottom:4rem; }
+.features-header .section-sub { margin:0 auto; }
+
+.features-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem;
+}
+
+.feat-card {
+  background:var(--glass); border:1px solid var(--border); border-radius:20px;
+  padding:2rem; position:relative; overflow:hidden; cursor:pointer;
+  transition:all .3s;
+}
+.feat-card::before {
+  content:''; position:absolute; inset:-1px;
+  border-radius:20px; background:linear-gradient(135deg,rgba(77,184,255,.15),rgba(31,217,138,.1));
+  opacity:0; transition:.3s;
+}
+.feat-card:hover { transform:translateY(-6px); border-color:rgba(77,184,255,.3); }
+.feat-card:hover::before { opacity:1; }
+.feat-icon {
+  width:52px;height:52px; border-radius:14px; margin-bottom:1.2rem;
+  display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+  position:relative; z-index:1;
+}
+.feat-icon.blue { background:rgba(77,184,255,.15); border:1px solid rgba(77,184,255,.2); }
+.feat-icon.green { background:rgba(31,217,138,.15); border:1px solid rgba(31,217,138,.2); }
+.feat-icon.purple { background:rgba(167,139,250,.15); border:1px solid rgba(167,139,250,.2); }
+.feat-icon.amber { background:rgba(251,191,36,.15); border:1px solid rgba(251,191,36,.2); }
+.feat-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:.5rem; position:relative; z-index:1; }
+.feat-desc { color:var(--muted); font-size:.88rem; line-height:1.6; position:relative; z-index:1; }
+
+/* ─── LOAN WIZARD ─────────────────────────── */
+#apply { background:var(--royal); }
+.wizard-wrap {
+  max-width:680px; margin:0 auto;
+  background:rgba(13,31,60,.6); border:1px solid var(--border);
+  border-radius:28px; overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.5);
+}
+.wizard-header {
+  background:linear-gradient(135deg,rgba(29,77,163,.4),rgba(11,122,79,.2));
+  padding:2rem 2.5rem;
+  border-bottom:1px solid var(--border);
+}
+.wizard-steps {
+  display:flex; align-items:center; gap:.5rem; margin-bottom:1.5rem;
+}
+.w-step {
+  display:flex; align-items:center; gap:.4rem; position:relative;
+}
+.w-step-num {
+  width:32px;height:32px; border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem; font-weight:700; transition:.4s;
+  border:2px solid var(--border); color:var(--muted);
+}
+.w-step.active .w-step-num {
+  background:linear-gradient(135deg,var(--jade),var(--sky));
+  border-color:transparent; color:#fff;
+  box-shadow:0 0 16px rgba(16,168,108,.4);
+}
+.w-step.done .w-step-num {
+  background:var(--emerald); border-color:var(--emerald); color:#fff;
+}
+.w-step-lbl { font-size:.75rem; color:var(--muted); display:none; }
+.w-step.active .w-step-lbl { color:var(--white); display:block; }
+.w-connector { flex:1; height:2px; background:var(--border); border-radius:2px; transition:.4s; }
+.w-connector.done { background:linear-gradient(90deg,var(--jade),var(--sky)); }
+
+.wizard-title { font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; }
+.wizard-sub { font-size:.88rem; color:var(--muted); margin-top:.3rem; }
+
+.wizard-body { padding:2.5rem; }
+
+.form-group { margin-bottom:1.5rem; }
+.form-label { display:block; font-size:.82rem; font-weight:500; color:var(--soft); margin-bottom:.5rem; }
+.form-input {
+  width:100%; background:rgba(255,255,255,.06); border:1px solid var(--border);
+  border-radius:12px; padding:.85rem 1.1rem; color:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:.95rem; transition:.2s; outline:none;
+}
+.form-input::placeholder { color:var(--muted); }
+.form-input:focus { border-color:var(--neon-b); background:rgba(77,184,255,.05); box-shadow:0 0 0 3px rgba(77,184,255,.1); }
+.form-input.valid { border-color:var(--mint); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+/* Range Slider */
+.range-wrap { position:relative; }
+.range-labels { display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); margin-top:.4rem; }
+input[type=range] {
+  -webkit-appearance:none; width:100%; height:6px;
+  background:rgba(255,255,255,.1); border-radius:3px; outline:none;
+  cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:22px;height:22px; border-radius:50%;
+  background:linear-gradient(135deg,var(--jade),var(--sky));
+  box-shadow:0 0 12px rgba(16,168,108,.5); cursor:pointer;
+  transition:transform .2s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform:scale(1.2); }
+
+.loan-preview {
+  background:rgba(31,217,138,.07); border:1px solid rgba(31,217,138,.2);
+  border-radius:16px; padding:1.2rem 1.5rem; margin-top:1rem;
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;
+}
+.lp-item { text-align:center; }
+.lp-val { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; color:var(--mint); }
+.lp-lbl { font-size:.72rem; color:var(--muted); margin-top:.2rem; }
+
+/* Duration pills */
+.duration-pills { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.6rem; }
+.dur-pill {
+  padding:.5rem 1.1rem; border-radius:50px; border:1px solid var(--border);
+  font-size:.82rem; cursor:pointer; transition:.2s; color:var(--muted); background:transparent;
+  font-family:'DM Sans',sans-serif;
+}
+.dur-pill:hover { border-color:var(--neon-b); color:var(--neon-b); }
+.dur-pill.active { background:linear-gradient(135deg,var(--jade),var(--sky)); border-color:transparent; color:#fff; }
+
+/* Till Number card */
+.till-card {
+  background:linear-gradient(135deg,rgba(29,77,163,.5),rgba(11,122,79,.3));
+  border:1px solid rgba(77,184,255,.3); border-radius:24px;
+  padding:2rem; text-align:center; position:relative; overflow:hidden;
+  animation:glowPulse 3s infinite;
+}
+.till-card::after {
+  content:''; position:absolute; top:-40%; right:-20%;
+  width:200px;height:200px; background:radial-gradient(rgba(31,217,138,.15),transparent 70%);
+  border-radius:50%; pointer-events:none;
+}
+.till-label { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:.5rem; }
+.till-number { font-family:'Syne',sans-serif; font-size:3rem; font-weight:800; letter-spacing:6px; color:var(--white); margin-bottom:1rem; }
+.till-copy { display:flex; align-items:center; justify-content:center; gap:.5rem; }
+.copy-btn {
+  background:rgba(77,184,255,.15); border:1px solid rgba(77,184,255,.3);
+  color:var(--neon-b); border-radius:8px; padding:.45rem 1rem;
+  font-family:'DM Sans',sans-serif; font-size:.82rem; cursor:pointer; transition:.2s;
+}
+.copy-btn:hover { background:rgba(77,184,255,.25); }
+.mpesa-badge {
+  background:rgba(31,217,138,.1); border:1px solid rgba(31,217,138,.25);
+  border-radius:8px; padding:.8rem 1.2rem; margin-top:1.2rem;
+  font-size:.82rem; color:var(--soft); text-align:left; line-height:1.6;
+}
+.mpesa-step { display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem; }
+.mpesa-step:last-child { margin-bottom:0; }
+.step-dot { width:20px;height:20px; border-radius:50%; background:linear-gradient(135deg,var(--jade),var(--sky)); display:flex;align-items:center;justify-content:center; font-size:.65rem; font-weight:700; flex-shrink:0; }
+.verify-input-wrap { position:relative; margin-top:1.2rem; }
+.verify-input-wrap .form-input { padding-right:100px; }
+.verify-btn {
+  position:absolute; right:.4rem; top:50%; transform:translateY(-50%);
+  background:linear-gradient(135deg,var(--jade),var(--sky));
+  border:none; color:#fff; border-radius:8px; padding:.5rem 1rem;
+  font-family:'DM Sans',sans-serif; font-size:.82rem; cursor:pointer;
+}
+
+.wizard-footer {
+  padding:1.5rem 2.5rem;
+  border-top:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(0,0,0,.2);
+}
+.btn-back {
+  background:transparent; border:1px solid var(--border);
+  color:var(--muted); border-radius:50px; padding:.65rem 1.5rem;
+  font-family:'DM Sans',sans-serif; font-size:.9rem; cursor:pointer; transition:.2s;
+}
+.btn-back:hover { border-color:var(--border2); color:var(--white); }
+.btn-next {
+  background:linear-gradient(135deg,var(--jade),var(--sky));
+  border:none; color:#fff; border-radius:50px; padding:.65rem 1.8rem;
+  font-family:'DM Sans',sans-serif; font-weight:600; font-size:.9rem;
+  cursor:pointer; transition:.2s; position:relative; overflow:hidden;
+}
+.btn-next:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(16,168,108,.4); }
+.step-indicator { font-size:.8rem; color:var(--muted); }
+
+/* ─── SUCCESS ─────────────────────────────── */
+.success-screen {
+  text-align:center; padding:3rem 2rem;
+  display:none;
+}
+.success-checkmark {
+  width:80px;height:80px; margin:0 auto 1.5rem;
+  background:linear-gradient(135deg,var(--jade),var(--mint));
+  border-radius:50%; display:flex;align-items:center;justify-content:center;
+  font-size:2rem; animation:checkBounce .6s ease both;
+  box-shadow:0 0 40px rgba(31,217,138,.4);
+}
+.success-title { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; margin-bottom:.5rem; }
+.success-sub { color:var(--muted); font-size:.95rem; }
+.success-id { background:rgba(31,217,138,.1); border:1px solid rgba(31,217,138,.2); border-radius:10px; padding:.8rem 1.5rem; display:inline-block; margin:1.2rem 0; font-family:'Syne',sans-serif; font-size:1.1rem; color:var(--mint); letter-spacing:2px; }
+
+/* ─── DASHBOARD ─────────────────────────────── */
+#dashboard { background:linear-gradient(180deg,rgba(13,31,60,.5),var(--royal)); }
+.dash-frame {
+  background:rgba(10,22,40,.8); border:1px solid var(--border); border-radius:24px;
+  overflow:hidden; box-shadow:0 40px 100px rgba(0,0,0,.5);
+  max-width:900px; margin:0 auto;
+}
+.dash-topbar {
+  background:rgba(13,31,60,.9); padding:1rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.dash-user { display:flex;align-items:center;gap:.75rem; }
+.dash-avatar { width:38px;height:38px; border-radius:50%; background:linear-gradient(135deg,var(--jade),var(--sky)); display:flex;align-items:center;justify-content:center; font-weight:700; font-size:.85rem; }
+.dash-greeting { font-size:.82rem; color:var(--muted); }
+.dash-name { font-size:.95rem; font-weight:600; }
+.dash-actions { display:flex;gap:.6rem; }
+.dash-icon-btn { width:36px;height:36px; background:var(--glass); border:1px solid var(--border); border-radius:10px; display:flex;align-items:center;justify-content:center; font-size:.9rem; cursor:pointer; transition:.2s; }
+.dash-icon-btn:hover { background:var(--glass2); border-color:var(--border2); }
+
+.dash-body { padding:1.5rem; }
+.dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+
+.dash-card {
+  background:rgba(13,31,60,.7); border:1px solid var(--border); border-radius:18px;
+  padding:1.3rem; transition:.2s;
+}
+.dash-card:hover { border-color:rgba(77,184,255,.2); transform:translateY(-2px); }
+.dc-label { font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:.4rem; }
+.dc-val { font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; }
+.dc-val.green { color:var(--mint); }
+.dc-val.blue { color:var(--neon-b); }
+.dc-change { font-size:.75rem; color:var(--mint); margin-top:.3rem; }
+.dc-change.down { color:#ff7b7b; }
+
+/* Progress ring */
+.progress-ring { position:relative; display:inline-flex; align-items:center; justify-content:center; }
+.progress-ring svg { transform:rotate(-90deg); }
+.progress-center { position:absolute; text-align:center; }
+.progress-val { font-family:'Syne',sans-serif; font-size:.95rem; font-weight:800; }
+.progress-lbl { font-size:.6rem; color:var(--muted); }
+
+.dash-wide { grid-column:1/-1; }
+.tx-list { display:flex; flex-direction:column; gap:.7rem; margin-top:.8rem; }
+.tx-item {
+  display:flex; align-items:center; gap:.75rem; padding:.6rem .9rem;
+  background:rgba(255,255,255,.04); border-radius:12px; transition:.2s;
+}
+.tx-item:hover { background:rgba(77,184,255,.06); }
+.tx-icon2 { width:34px;height:34px; border-radius:10px; display:flex;align-items:center;justify-content:center; font-size:.75rem; font-weight:800; flex-shrink:0; }
+.tx-detail { flex:1; }
+.tx-title { font-size:.85rem; font-weight:500; }
+.tx-subtitle { font-size:.72rem; color:var(--muted); }
+.tx-amount { font-size:.9rem; font-weight:700; }
+
+/* Mini chart */
+.mini-chart { height:60px; display:flex; align-items:flex-end; gap:3px; margin-top:.8rem; }
+.bar {
+  flex:1; border-radius:3px 3px 0 0; background:rgba(77,184,255,.25);
+  transition:all .4s; cursor:pointer;
+}
+.bar:hover, .bar.active { background:linear-gradient(to top,var(--jade),var(--neon-b)); }
+
+/* ─── TRUST ─────────────────────────────── */
+#trust {
+  background:linear-gradient(180deg,var(--royal),rgba(10,22,40,.9));
+  text-align:center;
+}
+.trust-stats { display:flex; justify-content:center; flex-wrap:wrap; gap:3rem; margin:3rem 0; }
+.t-stat { }
+.t-stat-val { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; color:var(--mint); display:flex; align-items:center; gap:.3rem; }
+.t-stat-lbl { color:var(--muted); font-size:.9rem; margin-top:.3rem; }
+
+.reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:2.5rem; }
+.review-card {
+  background:var(--glass); border:1px solid var(--border); border-radius:20px;
+  padding:1.5rem; text-align:left; transition:.3s;
+}
+.review-card:hover { transform:translateY(-4px); border-color:rgba(31,217,138,.2); }
+.r-header { display:flex;align-items:center;gap:.75rem; margin-bottom:1rem; }
+.r-avatar { width:40px;height:40px; border-radius:50%; display:flex;align-items:center;justify-content:center; font-weight:700; font-size:.85rem; }
+.r-name { font-size:.9rem; font-weight:600; }
+.r-loc { font-size:.75rem; color:var(--muted); }
+.r-stars { color:#fbbf24; font-size:.85rem; margin-bottom:.6rem; }
+.r-text { font-size:.85rem; color:var(--soft); line-height:1.6; }
+.r-badge { display:inline-flex;align-items:center;gap:.3rem; background:rgba(31,217,138,.1); border:1px solid rgba(31,217,138,.2); border-radius:20px; padding:.25rem .7rem; font-size:.7rem; color:var(--mint); margin-top:.8rem; }
+
+.live-feed {
+  background:rgba(13,31,60,.6); border:1px solid var(--border); border-radius:16px;
+  padding:1.2rem 1.5rem; max-width:480px; margin:2rem auto 0;
+}
+.feed-title { font-size:.82rem; color:var(--muted); margin-bottom:.8rem; display:flex;align-items:center;gap:.4rem; }
+.feed-dot { width:7px;height:7px; background:var(--mint); border-radius:50%; animation:pulse 1.5s infinite; }
+.feed-item { display:flex;align-items:center;gap:.6rem; padding:.4rem 0; border-bottom:1px solid var(--border); font-size:.8rem; color:var(--soft); }
+.feed-item:last-child { border:none; }
+.feed-item .flag { font-size:1rem; }
+
+/* ─── CHATBOT ─────────────────────────────── */
+.chatbot-bubble {
+  position:fixed; bottom:2rem; right:2rem; z-index:900;
+  width:56px;height:56px; border-radius:50%;
+  background:linear-gradient(135deg,var(--jade),var(--sky));
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer; font-size:1.3rem;
+  box-shadow:0 8px 24px rgba(16,168,108,.4);
+  animation:glowPulse 3s infinite;
+  transition:.3s;
+}
+.chatbot-bubble:hover { transform:scale(1.1); }
+.chat-window {
+  position:fixed; bottom:6rem; right:2rem; z-index:900;
+  width:300px; background:rgba(13,31,60,.95); border:1px solid var(--border);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  backdrop-filter:blur(20px);
+  display:none; flex-direction:column;
+}
+.chat-window.open { display:flex; animation:fadeSlideUp .3s ease; }
+.chat-header {
+  background:linear-gradient(135deg,var(--jade),var(--sky));
+  padding:1rem 1.2rem; display:flex;align-items:center;gap:.75rem;
+}
+.chat-bot-avatar { width:32px;height:32px; background:rgba(255,255,255,.2); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:.9rem; }
+.chat-name { font-size:.88rem; font-weight:600; }
+.chat-status { font-size:.7rem; opacity:.8; }
+.chat-close { margin-left:auto; background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer; }
+.chat-msgs { padding:.8rem; flex:1; display:flex;flex-direction:column;gap:.5rem; max-height:220px; overflow-y:auto; }
+.chat-msg { max-width:85%; padding:.5rem .75rem; border-radius:12px; font-size:.8rem; line-height:1.4; }
+.chat-msg.bot { background:rgba(255,255,255,.08); align-self:flex-start; color:var(--soft); }
+.chat-msg.user { background:linear-gradient(135deg,var(--jade),var(--sky)); align-self:flex-end; color:#fff; }
+.chat-input-row { display:flex; padding:.6rem; border-top:1px solid var(--border); gap:.4rem; }
+.chat-input {
+  flex:1; background:rgba(255,255,255,.06); border:1px solid var(--border);
+  border-radius:10px; padding:.45rem .7rem; color:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:.8rem; outline:none;
+}
+.chat-input::placeholder { color:var(--muted); }
+.chat-send { background:linear-gradient(135deg,var(--jade),var(--sky)); border:none; border-radius:10px; width:32px;height:32px; display:flex;align-items:center;justify-content:center; cursor:pointer; font-size:.85rem; transition:.2s; }
+.chat-send:hover { transform:scale(1.1); }
+
+/* ─── FOOTER ─────────────────────────────── */
+footer {
+  background:rgba(7,15,30,.9); border-top:1px solid var(--border);
+  padding:60px 5vw 30px;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+.footer-brand { }
+.footer-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; background:linear-gradient(135deg,var(--mint),var(--neon-b)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:.75rem; }
+.footer-tagline { color:var(--muted); font-size:.85rem; line-height:1.6; }
+.footer-col-title { font-size:.85rem; font-weight:600; margin-bottom:1rem; color:var(--soft); }
+.footer-link { display:block; color:var(--muted); font-size:.83rem; margin-bottom:.5rem; text-decoration:none; transition:.2s; }
+.footer-link:hover { color:var(--mint); }
+.footer-bottom { border-top:1px solid var(--border); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; font-size:.78rem; color:var(--muted); flex-wrap:wrap; gap:1rem; }
+.sec-badges { display:flex;gap:.5rem; }
+.sec-badge { background:rgba(255,255,255,.06); border:1px solid var(--border); border-radius:6px; padding:.3rem .7rem; font-size:.7rem; color:var(--muted); }
+
+/* ─── DARK MODE TOGGLE ─────────────────────── */
+.theme-toggle {
+  background:var(--glass); border:1px solid var(--border); border-radius:50px;
+  padding:.3rem .8rem; font-size:.8rem; color:var(--muted); cursor:pointer;
+  transition:.2s; display:flex;align-items:center;gap:.4rem;
+}
+.theme-toggle:hover { border-color:var(--border2); }
+
+/* ─── MOBILE ─────────────────────────────── */
+@media(max-width:900px) {
+  .hero-visuals { display:none; }
+  .hero-content { max-width:100%; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .dash-grid { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+}
+@media(max-width:640px) {
+  nav .nav-links { display:none; }
+  .hamburger { display:flex; }
+  section { padding:70px 5vw; }
+  .hero-stats { gap:1.5rem; }
+  .footer-grid { grid-template-columns:1fr; }
+  .trust-stats { gap:1.5rem; }
+  .loan-preview { grid-template-columns:1fr 1fr; }
+}
+
+/* Notification toast */
+.toast {
+  position:fixed; bottom:7rem; right:2rem; z-index:950;
+  background:rgba(13,31,60,.95); border:1px solid rgba(31,217,138,.3);
+  border-radius:14px; padding:.9rem 1.2rem; min-width:240px;
+  box-shadow:0 10px 40px rgba(0,0,0,.4); backdrop-filter:blur(20px);
+  display:none; align-items:center; gap:.7rem; font-size:.85rem;
+  animation:slideIn .4s ease;
+}
+.toast.show { display:flex; }
+.toast-icon { font-size:1.2rem; }
+.toast-text { color:var(--soft); flex:1; }
+.toast-close { color:var(--muted); cursor:pointer; font-size:.9rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Difre Loaning</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#apply">Apply</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#trust">Reviews</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
+    <button class="nav-cta" onclick="scrollToApply()">Get a Loan →</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+  <div id="particles-container" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Now live in Kenya, Uganda & Tanzania</div>
+    <h1 class="hero-h1">
+      Instant Loans.<br>
+      <span class="grad">Anytime.</span><br>
+      Anywhere.
+    </h1>
+    <p class="hero-sub">Secure mobile lending powered by Difre Loaning — from application to disbursement in under 5 minutes.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToApply()">Apply Now 🚀</button>
+      <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Learn More</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val" data-count="52000">0</div>
+        <div class="hero-stat-lbl">Loans Disbursed</div>
+      </div>
+      <div>
+        <div class="hero-stat-val" data-count="4" data-suffix=" min">0</div>
+        <div class="hero-stat-lbl">Avg. Approval Time</div>
+      </div>
+      <div>
+        <div class="hero-stat-val" data-count="98" data-suffix="%">0</div>
+        <div class="hero-stat-lbl">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cards -->
+  <div class="hero-visuals">
+    <div class="float-card card-phone">
+      <div class="phone-bar">
+        <div class="phone-avatar">DL</div>
+        <div>
+          <div class="phone-name">Difre Loaning</div>
+          <div class="phone-sub">🟢 Active Account</div>
+        </div>
+      </div>
+      <div style="font-size:.72rem;color:var(--muted)">Available Credit</div>
+      <div class="phone-amount">KES 45,000</div>
+      <span class="phone-tag">✓ Verified Member</span>
+      <div class="phone-bar2">
+        <button class="phone-btn">Apply Now</button>
+        <button class="phone-btn" style="background:rgba(77,184,255,.2);color:var(--neon-b)">History</button>
+      </div>
+    </div>
+
+    <div class="float-card card-tx">
+      <div style="font-size:.75rem;color:var(--muted);margin-bottom:.7rem;font-weight:600">Recent Transactions</div>
+      <div class="tx-row">
+        <div class="tx-icon mpesa">M-P</div>
+        <div>
+          <div class="tx-name">M-Pesa Deposit</div>
+          <div class="tx-date">2 min ago</div>
+        </div>
+        <div class="tx-amt credit">+15,000</div>
+      </div>
+      <div class="tx-row">
+        <div class="tx-icon bank">EQT</div>
+        <div>
+          <div class="tx-name">Loan Repayment</div>
+          <div class="tx-date">1 hr ago</div>
+        </div>
+        <div class="tx-amt debit">-3,200</div>
+      </div>
+      <div class="tx-row">
+        <div class="tx-icon mpesa">M-P</div>
+        <div>
+          <div class="tx-name">Disbursement</div>
+          <div class="tx-date">Yesterday</div>
+        </div>
+        <div class="tx-amt credit">+20,000</div>
+      </div>
+    </div>
+
+    <div class="float-card card-score">
+      <div class="score-ring">
+        <svg width="70" height="70">
+          <circle cx="35" cy="35" r="28" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+          <circle cx="35" cy="35" r="28" fill="none" stroke="url(#scoreGrad)" stroke-width="6"
+            stroke-dasharray="131" stroke-dashoffset="26" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1fd98a"/>
+              <stop offset="100%" stop-color="#4db8ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="progress-center">
+          <div class="score-val">780</div>
+        </div>
+      </div>
+      <div class="score-lbl">Credit Score</div>
+      <div class="score-grade">⭐ Excellent</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">🏦 John K. approved <span class="t-val">KES 30,000</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">✅ Grace M. repaid loan in <span class="t-val">7 days</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🚀 New disbursement every <span class="t-val">4 minutes</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">📈 Over <span class="t-val">52,000</span> loans funded</span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🇰🇪 Peter N. received <span class="t-val">KES 50,000</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">⚡ Average approval: <span class="t-val">4 minutes</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🏦 John K. approved <span class="t-val">KES 30,000</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">✅ Grace M. repaid loan in <span class="t-val">7 days</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">🚀 New disbursement every <span class="t-val">4 minutes</span></span>
+    <span class="ticker-dot"></span>
+    <span class="ticker-item">📈 Over <span class="t-val">52,000</span> loans funded</span>
+    <span class="ticker-dot"></span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header">
+    <div class="section-label">Why Difre</div>
+    <h2 class="section-title">Built for <span class="accent">African</span> Borrowers</h2>
+    <p class="section-sub">Designed around the way people in East Africa move money — fast, mobile, and trusted.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" onclick="showToast('✅ Instant approval technology active!')">
+      <div class="feat-icon blue">⚡</div>
+      <div class="feat-title">Instant AI Approval</div>
+      <div class="feat-desc">Our smart algorithm processes your application in under 60 seconds using M-Pesa transaction history and ID verification.</div>
+    </div>
+    <div class="feat-card" onclick="showToast('🔒 Bank-grade 256-bit encryption active')">
+      <div class="feat-icon green">🔒</div>
+      <div class="feat-title">Bank-Grade Security</div>
+      <div class="feat-desc">256-bit encryption, biometric authentication, and real-time fraud monitoring protect every transaction 24/7.</div>
+    </div>
+    <div class="feat-card" onclick="showToast('📱 M-Pesa integration seamless!')">
+      <div class="feat-icon purple">📱</div>
+      <div class="feat-title">M-Pesa Native</div>
+      <div class="feat-desc">Disburse and repay directly through M-Pesa. No bank account required — just your phone number.</div>
+    </div>
+    <div class="feat-card" onclick="showToast('💰 Flexible repayment plans ready')">
+      <div class="feat-icon amber">💰</div>
+      <div class="feat-title">Flexible Repayment</div>
+      <div class="feat-desc">Choose from 7-day to 90-day plans with transparent flat-rate interest. No hidden fees, ever.</div>
+    </div>
+    <div class="feat-card" onclick="showToast('📈 Credit score building started!')">
+      <div class="feat-icon green">📈</div>
+      <div class="feat-title">Credit Building</div>
+      <div class="feat-desc">Every on-time repayment boosts your Difre credit score, unlocking higher limits and lower rates.</div>
+    </div>
+    <div class="feat-card" onclick="showToast('🌍 Expanded to 3 countries!')">
+      <div class="feat-icon blue">🌍</div>
+      <div class="feat-title">East Africa Ready</div>
+      <div class="feat-desc">Available in Kenya, Uganda, and Tanzania with local language support and region-specific loan products.</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY WIZARD -->
+<section id="apply">
+  <div style="text-align:center;margin-bottom:3rem">
+    <div class="section-label">Smart Application</div>
+    <h2 class="section-title">Apply in <span class="accent">3 Simple Steps</span></h2>
+    <p class="section-sub" style="margin:0 auto">Fill out your details, pick your loan, and get funds in minutes.</p>
+  </div>
+
+  <div class="wizard-wrap">
+    <div class="wizard-header">
+      <div class="wizard-steps" id="wizSteps">
+        <div class="w-step active" id="ws1">
+          <div class="w-step-num">1</div>
+          <div class="w-step-lbl">Your Details</div>
+        </div>
+        <div class="w-connector" id="wc1"></div>
+        <div class="w-step" id="ws2">
+          <div class="w-step-num">2</div>
+          <div class="w-step-lbl">Loan Setup</div>
+        </div>
+        <div class="w-connector" id="wc2"></div>
+        <div class="w-step" id="ws3">
+          <div class="w-step-num">3</div>
+          <div class="w-step-lbl">Payment</div>
+        </div>
+      </div>
+      <div id="wizTitle">
+        <div class="wizard-title">Personal Details</div>
+        <div class="wizard-sub">Your information is encrypted and secure</div>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="wizard-body" id="step1">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="John" oninput="validateInput(this)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Kamau" oninput="validateInput(this)">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number (M-Pesa Registered)</label>
+        <input class="form-input" type="tel" placeholder="+254 768 245 383" oninput="validateInput(this)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">National ID Number</label>
+        <input class="form-input" type="text" placeholder="e.g. 12345678" maxlength="8" oninput="validateInput(this)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address <span style="color:var(--muted);font-size:.75rem">(Optional)</span></label>
+        <input class="form-input" type="email" placeholder="john@example.com">
+      </div>
+    </div>
+
+    <!-- Step 2 (hidden) -->
+    <div class="wizard-body" id="step2" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Loan Amount: <strong id="loanAmtDisplay" style="color:var(--mint)">KES 10,000</strong></label>
+        <input type="range" min="1000" max="100000" value="10000" step="1000" id="loanSlider" oninput="updateLoan()">
+        <div class="range-labels"><span>KES 1,000</span><span>KES 100,000</span></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Repayment Period</label>
+        <div class="duration-pills">
+          <button class="dur-pill active" data-days="7" onclick="selectDuration(this,7)">7 Days</button>
+          <button class="dur-pill" data-days="14" onclick="selectDuration(this,14)">14 Days</button>
+          <button class="dur-pill" data-days="30" onclick="selectDuration(this,30)">30 Days</button>
+          <button class="dur-pill" data-days="60" onclick="selectDuration(this,60)">60 Days</button>
+          <button class="dur-pill" data-days="90" onclick="selectDuration(this,90)">90 Days</button>
+        </div>
+      </div>
+      <div class="loan-preview">
+        <div class="lp-item"><div class="lp-val" id="lp-principal">KES 10,000</div><div class="lp-lbl">Principal</div></div>
+        <div class="lp-item"><div class="lp-val" id="lp-interest">KES 1,500</div><div class="lp-lbl">Interest (15%)</div></div>
+        <div class="lp-item"><div class="lp-val" id="lp-total">KES 11,500</div><div class="lp-lbl">Total Repayment</div></div>
+      </div>
+    </div>
+
+    <!-- Step 3 (hidden) -->
+    <div class="wizard-body" id="step3" style="display:none">
+      <p style="font-size:.88rem;color:var(--soft);margin-bottom:1.2rem;line-height:1.6">To process your loan application, a one-time <strong style="color:var(--mint)">registration fee of KES 200</strong> is required. Pay via M-Pesa to:</p>
+      <div class="till-card">
+        <div class="till-label">Difre Loaning — Official Till Number</div>
+        <div class="till-number">9274989</div>
+        <div class="till-copy">
+          <button class="copy-btn" onclick="copyTill()">📋 Copy Number</button>
+          <span style="font-size:.75rem;color:var(--muted)">Tap to copy</span>
+        </div>
+        <div class="mpesa-badge">
+          <div class="mpesa-step"><div class="step-dot">1</div> Go to M-Pesa → Lipa na M-Pesa → Buy Goods</div>
+          <div class="mpesa-step"><div class="step-dot">2</div> Enter Till Number: <strong>9274989</strong></div>
+          <div class="mpesa-step"><div class="step-dot">3</div> Amount: KES 200 → Enter your PIN</div>
+          <div class="mpesa-step"><div class="step-dot">4</div> Enter the M-Pesa confirmation code below</div>
+        </div>
+      </div>
+      <div class="verify-input-wrap" style="margin-top:1.2rem">
+        <input class="form-input" type="text" placeholder="e.g. QJZ1234ABC — M-Pesa code" id="mpesaCode" oninput="this.value=this.value.toUpperCase()">
+        <button class="verify-btn" onclick="verifyCode()">Verify →</button>
+      </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-checkmark">✓</div>
+      <div class="success-title">Application Submitted! 🎉</div>
+      <div class="success-sub">Your loan application is being processed</div>
+      <div class="success-id" id="successId">DFR-2026-XXXXX</div>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.5rem">You'll receive an M-Pesa notification within 4 minutes once your loan is approved and disbursed.</p>
+      <button class="btn-primary" onclick="resetWizard()" style="margin:0 auto">Apply for Another Loan</button>
+    </div>
+
+    <div class="wizard-footer" id="wizFooter">
+      <button class="btn-back" id="backBtn" onclick="wizardBack()" style="visibility:hidden">← Back</button>
+      <span class="step-indicator" id="stepInd">Step 1 of 3</span>
+      <button class="btn-next" id="nextBtn" onclick="wizardNext()">Continue →</button>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div style="text-align:center;margin-bottom:3rem">
+    <div class="section-label">Live Dashboard</div>
+    <h2 class="section-title">Your <span class="accent">Loan Dashboard</span></h2>
+    <p class="section-sub" style="margin:0 auto">Track balances, repayments, and credit in real time.</p>
+  </div>
+
+  <div class="dash-frame">
+    <div class="dash-topbar">
+      <div class="dash-user">
+        <div class="dash-avatar">JK</div>
+        <div>
+          <div class="dash-greeting">Good morning 👋</div>
+          <div class="dash-name">John Kamau</div>
+        </div>
+      </div>
+      <div class="dash-actions">
+        <div class="dash-icon-btn" title="Notifications" onclick="showToast('🔔 No new notifications')">🔔</div>
+        <div class="dash-icon-btn" title="Settings">⚙️</div>
+        <div class="dash-icon-btn" title="Profile">👤</div>
+      </div>
+    </div>
+    <div class="dash-body">
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dc-label">Active Loan</div>
+          <div class="dc-val blue">KES 20,000</div>
+          <div class="dc-change">Due in 14 days</div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-label">Total Repaid</div>
+          <div class="dc-val green">KES 87,500</div>
+          <div class="dc-change">↑ +12% this month</div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-label">Credit Limit</div>
+          <div class="dc-val">KES 100,000</div>
+          <div class="dc-change">↑ Upgraded last week</div>
+        </div>
+        <div class="dash-card" style="display:flex;align-items:center;gap:1rem">
+          <div>
+            <div class="dc-label">Credit Score</div>
+            <div class="dc-val green" style="font-size:1.3rem">780</div>
+            <div class="dc-change">⭐ Excellent</div>
+          </div>
+          <div class="progress-ring" style="margin-left:auto">
+            <svg width="64" height="64">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/>
+              <circle cx="32" cy="32" r="26" fill="none" stroke="url(#dg)" stroke-width="5" stroke-dasharray="121" stroke-dashoffset="24" stroke-linecap="round"/>
+              <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1fd98a"/><stop offset="100%" stop-color="#4db8ff"/></linearGradient></defs>
+            </svg>
+            <div class="progress-center"><div style="font-size:.7rem;font-weight:700;color:var(--mint)">80%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="dash-card dash-wide">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+          <div style="font-size:.82rem;font-weight:600">Loan Activity — Last 7 Months</div>
+          <div style="font-size:.72rem;color:var(--muted)">KES (thousands)</div>
+        </div>
+        <div class="mini-chart" id="miniChart"></div>
+        <div style="display:flex;gap:1rem;margin-top:.6rem;font-size:.7rem;color:var(--muted)">
+          <span>Jan</span><span style="flex:1;text-align:center">Feb</span><span style="flex:1;text-align:center">Mar</span><span style="flex:1;text-align:center">Apr</span><span style="flex:1;text-align:center">May</span><span style="flex:1;text-align:center">Jun</span><span>Jul</span>
+        </div>
+      </div>
+
+      <!-- Transactions -->
+      <div class="dash-card dash-wide">
+        <div style="font-size:.82rem;font-weight:600;margin-bottom:.2rem">Recent Transactions</div>
+        <div class="tx-list">
+          <div class="tx-item">
+            <div class="tx-icon2" style="background:rgba(31,217,138,.15)">M-P</div>
+            <div class="tx-detail"><div class="tx-title">Loan Disbursement</div><div class="tx-subtitle">Today, 9:14 AM</div></div>
+            <div class="tx-amount" style="color:var(--mint)">+KES 20,000</div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon2" style="background:rgba(255,123,123,.15);color:#ff7b7b">REP</div>
+            <div class="tx-detail"><div class="tx-title">Loan Repayment</div><div class="tx-subtitle">Yesterday, 2:30 PM</div></div>
+            <div class="tx-amount" style="color:#ff7b7b">-KES 11,500</div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon2" style="background:rgba(31,217,138,.15)">M-P</div>
+            <div class="tx-detail"><div class="tx-title">Top-Up Disbursement</div><div class="tx-subtitle">3 days ago</div></div>
+            <div class="tx-amount" style="color:var(--mint)">+KES 15,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="section-label" style="margin:0 auto 1rem">Trusted by Thousands</div>
+  <h2 class="section-title" style="text-align:center">Real People, <span class="accent">Real Results</span></h2>
+
+  <div class="trust-stats">
+    <div class="t-stat">
+      <div class="t-stat-val"><span data-count="52000" data-suffix="+">0</span></div>
+      <div class="t-stat-lbl">Loans Funded</div>
+    </div>
+    <div class="t-stat">
+      <div class="t-stat-val"><span data-count="98" data-suffix="%">0</span></div>
+      <div class="t-stat-lbl">Repayment Rate</div>
+    </div>
+    <div class="t-stat">
+      <div class="t-stat-val">KES <span data-count="2.4" data-suffix="B">0</span></div>
+      <div class="t-stat-lbl">Total Disbursed</div>
+    </div>
+    <div class="t-stat">
+      <div class="t-stat-val"><span data-count="4" data-suffix=" min">0</span></div>
+      <div class="t-stat-lbl">Avg. Approval</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="r-header">
+        <div class="r-avatar" style="background:rgba(31,217,138,.2);color:var(--mint)">GW</div>
+        <div>
+          <div class="r-name">Grace Wanjiku</div>
+          <div class="r-loc">🇰🇪 Nairobi, Kenya</div>
+        </div>
+      </div>
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">"Applied at 7am, money was in my M-Pesa by 7:04am. I used it to restock my kiosk and paid back in 2 weeks. Difre Loaning changed my business!"</div>
+      <div class="r-badge">✓ Verified Customer · 8 loans taken</div>
+    </div>
+    <div class="review-card">
+      <div class="r-header">
+        <div class="r-avatar" style="background:rgba(77,184,255,.2);color:var(--neon-b)">PM</div>
+        <div>
+          <div class="r-name">Peter Mutua</div>
+          <div class="r-loc">🇰🇪 Mombasa, Kenya</div>
+        </div>
+      </div>
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">"The app is so easy. I've taken 12 loans and every time it's instant. My credit limit keeps going up. Currently at KES 80,000. Best lending app I've used."</div>
+      <div class="r-badge">✓ Verified Customer · 12 loans taken</div>
+    </div>
+    <div class="review-card">
+      <div class="r-header">
+        <div class="r-avatar" style="background:rgba(167,139,250,.2);color:#a78bfa">AN</div>
+        <div>
+          <div class="r-name">Amina Njeri</div>
+          <div class="r-loc">🇺🇬 Kampala, Uganda</div>
+        </div>
+      </div>
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">"Finally a lending platform built for us. No paperwork, no bank visits. Just phone number and ID. The interest is fair and the support team is amazing."</div>
+      <div class="r-badge">✓ Verified Customer · 5 loans taken</div>
+    </div>
+  </div>
+
+  <div class="live-feed">
+    <div class="feed-title"><div class="feed-dot"></div> Live Approvals</div>
+    <div class="feed-item"><span class="flag">🇰🇪</span>James N. just received KES 25,000 <span style="margin-left:auto;color:var(--muted);font-size:.72rem">just now</span></div>
+    <div class="feed-item"><span class="flag">🇺🇬</span>Sarah A. loan approved — KES 15,000 <span style="margin-left:auto;color:var(--muted);font-size:.72rem">1 min ago</span></div>
+    <div class="feed-item"><span class="flag">🇹🇿</span>David M. repaid in full, limit upgraded <span style="margin-left:auto;color:var(--muted);font-size:.72rem">3 min ago</span></div>
+    <div class="feed-item"><span class="flag">🇰🇪</span>Mary W. new member — KES 5,000 approved <span style="margin-left:auto;color:var(--muted);font-size:.72rem">5 min ago</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Difre Loaning</div>
+      <div class="footer-tagline">Africa's fastest mobile lending platform. Instant loans powered by AI, delivered via M-Pesa.</div>
+      <div style="display:flex;gap:.6rem;margin-top:1rem">
+        <div class="sec-badge">🔒 SSL Secured</div>
+        <div class="sec-badge">🏦 CBK Licensed</div>
+        <div class="sec-badge">✓ M-Pesa Official</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <a class="footer-link" href="#">Personal Loans</a>
+      <a class="footer-link" href="#">Business Loans</a>
+      <a class="footer-link" href="#">Emergency Loans</a>
+      <a class="footer-link" href="#">Credit Builder</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <a class="footer-link" href="#">About Us</a>
+      <a class="footer-link" href="#">Careers</a>
+      <a class="footer-link" href="#">Press</a>
+      <a class="footer-link" href="#">Blog</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <a class="footer-link" href="#">Help Center</a>
+      <a class="footer-link" href="#">Contact Us</a>
+      <a class="footer-link" href="#">Privacy Policy</a>
+      <a class="footer-link" href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Difre Loaning Limited. All rights reserved.</div>
+    <div>Regulated by Central Bank of Kenya · License No. CBK/DTM/2024/001</div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chatbot-bubble" onclick="toggleChat()" title="Chat with Difra AI">💬</div>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-bot-avatar">🤖</div>
+    <div>
+      <div class="chat-name">Difra AI</div>
+      <div class="chat-status">🟢 Online — reply in seconds</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="chat-msg bot">Hey! 👋 I'm Difra, your loan assistant. How can I help you today?</div>
+    <div class="chat-msg bot">You can ask me about loan amounts, interest rates, or how to apply!</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span class="toast-text" id="toastText">Action successful!</span>
+  <span class="toast-close" onclick="hideToast()">✕</span>
+</div>
+
+<script>
+// ─── PARTICLES ─────────────────
+function createParticles() {
+  const container = document.getElementById('particles-container');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    const colors = ['rgba(31,217,138,', 'rgba(77,184,255,', 'rgba(167,139,250,'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      background:${color}${Math.random()*.6+.2});
+      --dx1:${(Math.random()-0.5)*200}px;--dy1:${(Math.random()-0.5)*200}px;
+      --dx2:${(Math.random()-0.5)*400}px;--dy2:${(Math.random()-0.5)*400}px;
+      --dx3:${(Math.random()-0.5)*600}px;--dy3:${(Math.random()-0.5)*600}px;
+      animation:particleDrift ${Math.random()*6+4}s ${Math.random()*5}s ease-in-out infinite;
+    `;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ─── COUNT UP ─────────────────
+function countUp(el) {
+  const target = parseFloat(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const dur = 2000, start = performance.now();
+  const isDecimal = target % 1 !== 0;
+  function frame(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = target * ease;
+    el.textContent = (isDecimal ? val.toFixed(1) : Math.round(val).toLocaleString()) + suffix;
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:.3});
+document.querySelectorAll('#hero .hero-stats, #trust .trust-stats').forEach(el => io.observe(el));
+
+// ─── CHART BARS ─────────────────
+const chartData = [28,45,32,67,58,81,74];
+const chart = document.getElementById('miniChart');
+chartData.forEach((v,i) => {
+  const bar = document.createElement('div');
+  bar.className = 'bar' + (i===6?' active':'');
+  bar.style.height = (v/100 * 56) + 'px';
+  bar.title = `KES ${v}K`;
+  bar.onclick = () => {
+    document.querySelectorAll('.bar').forEach(b=>b.classList.remove('active'));
+    bar.classList.add('active');
+  };
+  chart.appendChild(bar);
+});
+
+// ─── WIZARD ─────────────────
+let currentStep = 1, selectedDuration = 7;
+
+function updateStepUI(step) {
+  [1,2,3].forEach(i => {
+    const ws = document.getElementById('ws'+i);
+    const s = document.getElementById('step'+i);
+    ws.classList.remove('active','done');
+    if (i < step) ws.classList.add('done');
+    if (i === step) ws.classList.add('active');
+    if (s) s.style.display = i === step ? 'block' : 'none';
+  });
+  [1,2].forEach(i => {
+    const c = document.getElementById('wc'+i);
+    if (i < step) c.classList.add('done'); else c.classList.remove('done');
+  });
+
+  const titles = ['Personal Details','Loan Setup','Processing Fee'];
+  const subs = ['Your information is encrypted and secure','Real-time repayment calculator','One-time registration via M-Pesa'];
+  document.querySelector('#wizTitle .wizard-title').textContent = titles[step-1];
+  document.querySelector('#wizTitle .wizard-sub').textContent = subs[step-1];
+
+  document.getElementById('stepInd').textContent = `Step ${step} of 3`;
+  document.getElementById('backBtn').style.visibility = step > 1 ? 'visible' : 'hidden';
+  document.getElementById('nextBtn').textContent = step === 3 ? 'Submit Application ✓' : 'Continue →';
+}
+
+function wizardNext() {
+  if (currentStep < 3) { currentStep++; updateStepUI(currentStep); }
+  else submitApplication();
+}
+function wizardBack() {
+  if (currentStep > 1) { currentStep--; updateStepUI(currentStep); }
+}
+
+function submitApplication() {
+  const code = document.getElementById('mpesaCode').value.trim();
+  if (!code) { showToast('⚠️ Please enter your M-Pesa confirmation code'); return; }
+  const id = 'DFR-2026-' + Math.random().toString(36).substr(2,5).toUpperCase();
+  document.getElementById('successId').textContent = id;
+  document.getElementById('step3').style.display = 'none';
+  document.getElementById('successScreen').style.display = 'block';
+  document.getElementById('wizFooter').style.display = 'none';
+  showToast('🎉 Application submitted successfully!');
+}
+
+function resetWizard() {
+  currentStep = 1;
+  document.getElementById('successScreen').style.display = 'none';
+  document.getElementById('wizFooter').style.display = 'flex';
+  updateStepUI(1);
+}
+
+function selectDuration(el, days) {
+  document.querySelectorAll('.dur-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  selectedDuration = days;
+  updateLoan();
+}
+
+function updateLoan() {
+  const amt = parseInt(document.getElementById('loanSlider').value);
+  const rate = selectedDuration <= 7 ? 0.15 : selectedDuration <= 30 ? 0.18 : 0.22;
+  const interest = Math.round(amt * rate);
+  document.getElementById('loanAmtDisplay').textContent = 'KES ' + amt.toLocaleString();
+  document.getElementById('lp-principal').textContent = 'KES ' + amt.toLocaleString();
+  document.getElementById('lp-interest').textContent = 'KES ' + interest.toLocaleString();
+  document.getElementById('lp-total').textContent = 'KES ' + (amt+interest).toLocaleString();
+}
+
+function validateInput(el) {
+  if (el.value.length > 2) el.classList.add('valid');
+  else el.classList.remove('valid');
+}
+
+function copyTill() {
+  navigator.clipboard.writeText('247247').catch(()=>{});
+  showToast('📋 Till number 247247 copied!');
+}
+
+function verifyCode() {
+  const code = document.getElementById('mpesaCode').value.trim();
+  if (code.length < 8) { showToast('⚠️ Please enter a valid M-Pesa code'); return; }
+  showToast('✅ Code verified! Submitting application...');
+  setTimeout(submitApplication, 1200);
+}
+
+// ─── TOAST ─────────────────
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  document.getElementById('toastText').textContent = msg;
+  document.getElementById('toast').classList.add('show');
+  toastTimer = setTimeout(hideToast, 3500);
+}
+function hideToast() { document.getElementById('toast').classList.remove('show'); }
+
+// ─── CHATBOT ─────────────────
+function toggleChat() {
+  document.getElementById('chatWindow').classList.toggle('open');
+}
+
+const botReplies = {
+  'interest': 'Our interest rates start at 15% for 7-day loans and up to 22% for 90-day loans. All rates are flat — no compounding!',
+  'apply': 'To apply, just scroll up to our "Apply Now" section. You\'ll need your ID, phone number, and KES 200 for the registration fee.',
+  'mpesa': 'Yes! All disbursements and repayments happen via M-Pesa. We\'re officially integrated with Safaricom.',
+  'limit': 'Your limit starts at KES 5,000 and grows up to KES 100,000 based on your repayment history and credit score.',
+  'time': 'Most loans are approved and disbursed within 4 minutes! Our AI processes applications instantly.',
+  'till': 'Our official Till Number is 247247. Use it in M-Pesa → Buy Goods to pay your registration fee.',
+};
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const msgs = document.getElementById('chatMsgs');
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg user';
+  userMsg.textContent = msg;
+  msgs.appendChild(userMsg);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'chat-msg bot';
+    const lower = msg.toLowerCase();
+    let reply = 'Great question! 😊 For more help, call us at 0800 DIFRE or email hello@difreloaning.co.ke';
+    for (const [key, val] of Object.entries(botReplies)) {
+      if (lower.includes(key)) { reply = val; break; }
+    }
+    botMsg.textContent = reply;
+    msgs.appendChild(botMsg);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 800);
+}
+
+// ─── SCROLL EFFECTS ─────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 50 ? 'rgba(10,22,40,.95)' : 'rgba(10,22,40,.85)';
+});
+
+function scrollToApply() {
+  document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+}
+
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'fixed';
+  links.style.top = '68px';
+  links.style.left = '0';
+  links.style.right = '0';
+  links.style.background = 'rgba(10,22,40,.97)';
+  links.style.padding = '1.5rem 5vw';
+  links.style.borderBottom = '1px solid var(--border)';
+}
+
+function toggleTheme() {
+  document.body.style.filter = document.body.style.filter ? '' : 'brightness(1.1) saturate(1.1)';
+}
+
+// ─── LIVE FEED ROTATION ─────────────────
+const feedMessages = [
+  ['🇰🇪','James N. just received KES 25,000'],
+  ['🇺🇬','Sarah A. loan approved — KES 15,000'],
+  ['🇹🇿','David M. repaid in full, limit upgraded'],
+  ['🇰🇪','Mary W. new member — KES 5,000 approved'],
+  ['🇰🇪','Tom O. received KES 40,000 business loan'],
+  ['🇺🇬','Alice K. credit limit raised to KES 60,000'],
+  ['🇹🇿','Moses J. approved in 3 minutes'],
+];
+let feedIdx = 0;
+setInterval(() => {
+  const items = document.querySelectorAll('.feed-item');
+  if (!items.length) return;
+  feedIdx = (feedIdx + 1) % feedMessages.length;
+  const [flag, text] = feedMessages[feedIdx];
+  items[0].innerHTML = `<span class="flag">${flag}</span>${text}<span style="margin-left:auto;color:var(--muted);font-size:.72rem">just now</span>`;
+}, 4000);
+
+// init
+updateLoan();
+</script>
+</body>
+</html>
